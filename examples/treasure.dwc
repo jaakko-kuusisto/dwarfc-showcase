@@ -1,0 +1,29 @@
+module treasure;
+
+import io;
+import accounting;
+
+pub fn main() -> i32 {
+  io.write(b"Dwarven Treasury\n");
+
+  let gold: i64 = 1000;
+  let mining: i64 = 350;
+  let trading: i64 = 200;
+  let expenses: i64 = 150;
+
+  let balance: i64 = accounting.calculate_balance(
+    gold, mining, trading, expenses
+  );
+
+  io.write(b"Final balance: ");
+  io.write_i64(balance);
+  io.write(b" gold\n");
+
+  if balance >= 1200 {
+    io.write(b"Treasury is healthy.\n");
+  } else {
+    io.write(b"Warning: Low gold reserves!\n");
+  }
+
+  return 0;
+}

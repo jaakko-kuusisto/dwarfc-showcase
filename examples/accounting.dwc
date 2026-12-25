@@ -1,0 +1,12 @@
+module accounting;
+
+// Calculate the final treasury balance.
+pub fn calculate_balance(
+  gold: i64,
+  mining: i64,
+  trading: i64,
+  expenses: i64
+) -> i64 {
+  return gold + mining + trading - expenses;
+}
+
